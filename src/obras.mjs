@@ -3,9 +3,9 @@
 export const SALAS = [
   { id: 'fliperama', n: 'Fliperama', d: 'Jogos, e ferramentas para quem joga.' },
   { id: 'pista', n: 'Pista', d: 'Jumpstyle, shuffle e a música que toca junto.' },
-  { id: 'praca', n: 'Praça', d: 'Política, com fonte e sem cadastro.' },
+  { id: 'praca', n: 'Tribuna', d: 'Política, com fonte e sem cadastro.' },
   { id: 'templo', n: 'Templo', d: 'Religiões comparadas, e uma que mora no GitHub.' },
-  { id: 'projecao', n: 'Projeção', d: 'Canais de vídeo. Um deles só existe em backup.' },
+  { id: 'projecao', n: 'Cinema', d: 'Canais de vídeo. Um deles só existe em backup.' },
   { id: 'deposito', n: 'Depósito', d: 'Blogs de 2010, trabalho de faculdade e experimentos.' },
 ];
 

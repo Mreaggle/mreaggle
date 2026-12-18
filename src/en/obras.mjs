@@ -2,9 +2,9 @@
 export const SALAS = {
   fliperama: ['Arcade', 'Games, and tools for people who play them.'],
   pista: ['Dance floor', 'Jumpstyle, shuffle and the music that goes with them.'],
-  praca: ['Town square', 'Politics, with sources and no sign-up.'],
+  praca: ['Tribune', 'Politics, with sources and no sign-up.'],
   templo: ['Temple', 'Religions compared, and one that lives on GitHub.'],
-  projecao: ['Screening', 'Video channels. One of them survives only as a backup.'],
+  projecao: ['Cinema', 'Video channels. One of them survives only as a backup.'],
   deposito: ['Storage', 'Blogs from 2010, college work and experiments.'],
 };
 export const SITUACOES = { ar: 'Live', codigo: 'Code only', privado: 'Private repository', memoria: 'Memory' };
