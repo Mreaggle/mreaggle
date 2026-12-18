@@ -61,7 +61,7 @@ export const OBRAS = [
     tec: ['JavaScript', 'Node.js'], capa: 'stl', cor: '#3c0f36',
     d: 'A história do shuffle em 14 capítulos, extraída de uma arte de 8K e ligada às fontes.',
     txt: 'A Shuffle Timeline nasceu como uma imagem gigante, feita pelos shufflers Gaara e LuVa. Transformei a arte em site: 97 registros datados, com link para a evidência quando ela existe e aviso quando a leitura ainda é incerta.',
-    links: [['Visitar', site('shuffle-timeline')], ['No Jumpstyle Brasil', 'https://jumpstyle.com.br/STL/'], ['Código', gh('shuffle-timeline')]],
+    links: [['Visitar', 'https://jumpstyle.com.br/STL/'], ['Código', gh('shuffle-timeline')]],
   },
   {
     id: 'never-dies', t: 'Jumpstyle Never Dies', ano: 2024, sala: 'pista', sit: 'ar', peso: 80,
@@ -231,4 +231,4 @@ export const REDES = [
 ];
 
 // Repositórios com Pages, para o 404 corrigir maiúsculas e endereços antigos.
-export const PAGES = ['organizefy', 'DeolaneSanPaolo', 'religiomundi', 'aesthesia', 'brasil-politico', 'fatooupapo', 'quemmentiu', 'shuffle-timeline'];
+export const PAGES = ['organizefy', 'DeolaneSanPaolo', 'religiomundi', 'aesthesia', 'brasil-politico', 'fatooupapo', 'quemmentiu'];
