@@ -239,6 +239,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:#fff;borde
 .s-topo{background:var(--sol);padding:40px 0 36px}
 .s-topo h1{font-size:clamp(3.1rem,11vw,6.4rem);max-width:11em}
 .lide{font-size:1.16rem;max-width:38em;margin-top:18px}
+.vozes{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.vozes button{min-height:44px;padding:0 15px;box-shadow:inset 0 0 0 2px var(--tinta);font-weight:600}
+.vozes button[aria-pressed=true]{background:var(--tinta);color:var(--sol)}
 .sobre{background:#fff}
 .capitulos{padding:16px 0 40px}
 .cap{display:grid;gap:10px 48px;padding:44px 0;border-bottom:3px solid var(--tinta)}
@@ -251,6 +254,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:#fff;borde
 .cap blockquote p{font-size:1.1rem}
 .cap cite{font-style:normal;font-size:.94rem;font-weight:650}
 .ceu{--v:#d7e6ff}.rosa{--v:#f7dfe3}.anil{--v:#0b3fae;--vf:#fff}.noite{--v:#171a26;--vf:#f2f4f9}.menta{--v:#c9f2d8}
+.sobre[data-so] [data-v]{opacity:.16;transition:opacity .2s}
+.sobre[data-so=mesmo] [data-v=mesmo],.sobre[data-so=livro] [data-v=livro],.sobre[data-so=linkedin] [data-v=linkedin],.sobre[data-so=arquivo] [data-v=arquivo],.sobre[data-so=acervo] [data-v=acervo],.sobre[data-so=eu] [data-v=eu]{opacity:1}
 .logos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .logos img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--sol)}
 .logos li:last-child:nth-child(odd){grid-column:1/-1}.logos li:last-child:nth-child(odd) img{aspect-ratio:2/1}
