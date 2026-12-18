@@ -264,6 +264,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:#fff;borde
 .logos span{font-size:.94rem;display:block;margin-top:6px}
 .cap-links{display:flex;flex-wrap:wrap;gap:8px}
 .fitas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.fitas:has(>:nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}.fitas>.yt{align-self:start}
 .yt{position:relative;display:grid;gap:6px;font-weight:600}
 .yt img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .yt::before{content:"";position:absolute;left:10px;top:10px;width:40px;height:40px;background:var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath d='M3 2h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3z' fill='%2310131c'/%3E%3C/svg%3E") center/30px no-repeat}
