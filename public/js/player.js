@@ -107,7 +107,7 @@ function api() {
 }
 async function carregarSom() {
   const uri = `spotify:track:${cur().sp}`; durSom = 0; posSom = 0; trocou = true; respondeu = false;
-  const vigia = setTimeout(() => { if (som && !respondeu) avisa('Toque no player do Spotify para começar.'); }, 6000);
+  const vigia = setTimeout(() => { if (som && !respondeu) avisa('Não começou? Toque no player do Spotify ou pule a faixa.'); }, 6000);
   if (ctl) { ctl.loadUri(uri); if (tocando) ctl.play(); return; }
   try {
     const A = await api();
