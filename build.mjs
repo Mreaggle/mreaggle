@@ -3,7 +3,7 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 import { OBRAS, SALAS, SITUACOES, PAGES } from './src/obras.mjs';
 import { BANCADA } from './src/bancada.mjs';
 import { VIDEOS } from './src/videos.mjs';
-import { pagina, aguia, PARES } from './src/layout.mjs';
+import { pagina, aguia, PARES, vi } from './src/layout.mjs';
 import { paredes, esc, EPOCAS, ORDENS } from './public/js/ficha.js';
 import { T, usar } from './public/js/textos.js';
 import * as EN from './src/en/obras.mjs';
@@ -101,5 +101,5 @@ gravar('404.html', pagina({ rota: '/404.html', v, titulo: 'Essa sala não existe
 gravar('CNAME', 'mreaggle.com\n'); gravar('.nojekyll', '');
 gravar('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: https://mreaggle.com/sitemap.xml\nSitemap: https://mreaggle.com/religiomundi/sitemap.xml\nSitemap: https://mreaggle.com/aesthesia/sitemap-index.xml\n`);
 gravar('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PARES.flat(), ...PAGES.map((p) => `/${p}/`)].map((u) => `<url><loc>https://mreaggle.com${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-gravar('manifest.webmanifest', JSON.stringify({ name: 'Mreaggle', short_name: 'Mreaggle', lang: 'pt-BR', start_url: '/', display: 'standalone', background_color: '#ffc400', theme_color: '#ffc400', icons: [192, 512].map((s) => ({ src: `/img/icone-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any maskable' })) }));
+gravar('manifest.webmanifest', JSON.stringify({ name: 'Mreaggle', short_name: 'Mreaggle', lang: 'pt-BR', start_url: '/', display: 'standalone', background_color: '#ffc400', theme_color: '#ffc400', icons: [192, 512].map((s) => ({ src: `/img/icone-${s}.png?v=${vi}`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any maskable' })) }));
 console.log(`dist/ pronto: ${obras.length} obras, versão ${v}`);

@@ -31,8 +31,8 @@ h1,h2{font-family:var(--pixel);font-weight:400;line-height:.92;text-wrap:balance
 
 /* topo */
 .topo{position:sticky;top:0;z-index:40;height:var(--topo);display:flex;align-items:center;gap:18px;padding:0 max(14px,env(safe-area-inset-left));background:var(--sol);border-bottom:3px solid var(--tinta)}
-.marca{display:flex;align-items:center;gap:8px;text-decoration:none}
-.nome{width:auto;height:26px;fill:currentColor;transform:translateY(3px)}
+.marca{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none}
+.nome{font:400 2rem/1 var(--pixel)}
 .topo nav{display:flex;gap:4px;margin-left:auto}
 .topo nav a{font:400 1.5rem/1 var(--pixel);text-decoration:none;padding:10px 12px}
 .topo nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
@@ -408,6 +408,5 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:#fff;borde
   .miolo{width:min(100% - 168px,1240px)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media (max-width:429.98px){.nome{display:none}}
-@media (max-width:559.98px){.nome{height:21px}}
-@media (max-width:359.98px){.topo{gap:2px}.topo nav{gap:0}.topo nav a{padding:10px 7px;font-size:1.35rem}.topo .bt{width:40px}}
+@media (max-width:479.98px){.nome{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:389.98px){.topo{gap:2px}.topo nav{gap:0}.topo nav a{padding:10px 7px;font-size:1.35rem}.topo .bt{width:40px}}
