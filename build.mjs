@@ -50,7 +50,7 @@ const v = h.digest('hex').slice(0, 8);
 for (const f of ['app', 'player', 'ficha']) { const p = path.join(dist, `js/${f}.js`); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/from '(\.\/[a-z]+\.js)'/g, `from '$1?v=${v}'`)); }
 
 const sel = (nome, rotulo, ops) => `<label class="campo"><span>${rotulo}</span><select name="${nome}">${ops.map(([a, b]) => `<option value="${esc(a)}">${esc(b)}</option>`).join('')}</select></label>`;
-const anos = Math.max(...obras.map((o) => o.ano)) - Math.min(...obras.map((o) => o.ano));
+const anos = 20; // de internet, desde os seis anos de idade
 
 const H = {
   pt: {
