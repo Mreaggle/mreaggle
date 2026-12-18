@@ -2,14 +2,13 @@
 // Sem som ele só simula a reprodução, como no Organizefy; com som, usa o player oficial do Spotify.
 import { ic } from './icones.js';
 import { esc } from './ficha.js';
+import { T as X } from './textos.js';
 
 const BASE = '/organizefy/';
 const $ = (s, r = document) => r.querySelector(s);
 const enc = encodeURIComponent;
-const nf = new Intl.NumberFormat('pt-BR');
 const mmss = (s) => { if (s == null || Number.isNaN(s)) return '0:00'; s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const MES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
-const data = (r) => { if (!r) return ''; const [y, m, d] = r.split('-'); return !m || (m === '01' && d === '01') ? y : `${+d} ${MES[+m - 1]} ${y}`; };
+const data = (r) => { if (!r) return ''; const [y, m, d] = r.split('-'); return !m || (m === '01' && d === '01') ? y : new Date(+y, m - 1, +d).toLocaleDateString(X.lang, { day: 'numeric', month: 'short', year: 'numeric' }); };
 const embaralha = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const primeiro = (a) => String(a || '').split(/, | & | feat\. | ft\. /i)[0].trim();
 
@@ -29,7 +28,7 @@ export async function iniciar(opts) {
   ({ folha, avisa } = opts);
   let j;
   try { const r = await fetch(`${BASE}data/acervo.json`); if (!r.ok) throw new Error(r.status); j = await r.json(); } catch (e) {
-    $('#plTitulo').textContent = 'O acervo não abriu'; $('#plArtista').textContent = 'Tente de novo mais tarde';
+    $('#plTitulo').textContent = X.semAcervo; $('#plArtista').textContent = X.tarde;
     document.querySelectorAll('.pl button').forEach((b) => { b.disabled = true; });
     return;
   }
@@ -62,9 +61,9 @@ function busca(f) { passou = dur(cur()) * f; if (som && ctl) ctl.seek(Math.floor
 function embaralhar() {
   aleatorio = !aleatorio; const c = fila[qi];
   if (aleatorio) { fila = [c, ...embaralha(ordem.filter((x) => x !== c))]; qi = 0; } else { fila = ordem.slice(); qi = Math.max(0, fila.indexOf(c)); }
-  pinta(); avisa(aleatorio ? 'Aleatório ligado' : 'Aleatório desligado');
+  pinta(); avisa(aleatorio ? X.aleaOn : X.aleaOff);
 }
-function repetir() { repete = !repete; pinta(); avisa(repete ? 'Repetindo esta faixa' : 'Repetição desligada'); }
+function repetir() { repete = !repete; pinta(); avisa(repete ? X.repOn : X.repOff); }
 
 function barra() {
   const t = cur(); if (!t) return; const d = dur(t), f = Math.min(1, passou / d);
@@ -79,11 +78,11 @@ function barra() {
 function pinta(mudou) {
   const t = cur(); if (!t) return; const raiz = document.documentElement;
   $('#plCapa').src = capa(t); $('#plTitulo').textContent = t.t; $('#plArtista').textContent = t.a || '';
-  $('#plFaixa').setAttribute('aria-label', `Ver o que está tocando: ${t.t}, ${t.a || ''}`);
-  document.querySelectorAll('[data-pl=toca],#plPlay').forEach((b) => { b.innerHTML = ic(tocando ? 'pause' : 'play'); b.setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar'); });
+  $('#plFaixa').setAttribute('aria-label', `${X.tocandoAgora}: ${t.t}, ${t.a || ''}`);
+  document.querySelectorAll('[data-pl=toca],#plPlay').forEach((b) => { b.innerHTML = ic(tocando ? 'pause' : 'play'); b.setAttribute('aria-label', tocando ? X.pausar : X.tocar); });
   document.querySelectorAll('[data-pl=shuffle],#plShuffle').forEach((b) => b.setAttribute('aria-pressed', aleatorio));
   document.querySelectorAll('[data-pl=repeat],#plRepeat').forEach((b) => b.setAttribute('aria-pressed', repete));
-  document.querySelectorAll('[data-pl=som],#plSom').forEach((b) => { b.setAttribute('aria-pressed', som); b.innerHTML = `${ic(som ? 'som' : 'mudo')}<span>${som ? 'Som ligado' : 'Ligar o som'}</span>`; b.setAttribute('aria-label', som ? 'Desligar o som' : 'Ligar o som'); });
+  document.querySelectorAll('[data-pl=som],#plSom').forEach((b) => { b.setAttribute('aria-pressed', som); b.innerHTML = `${ic(som ? 'som' : 'mudo')}<span>${som ? X.somOn : X.somLigar}</span>`; b.setAttribute('aria-label', som ? X.somDesligar : X.somLigar); });
   $('#plOpen').href = t.sp ? spotify(t) : BASE;
   raiz.style.setProperty('--tom', t.c ? `color-mix(in srgb, ${t.c} 72%, #222838)` : '#39404f');
   // a águia balança no BPM da faixa
@@ -107,7 +106,7 @@ function api() {
 }
 async function carregarSom() {
   const uri = `spotify:track:${cur().sp}`; durSom = 0; posSom = 0; trocou = true; respondeu = false;
-  const vigia = setTimeout(() => { if (som && !respondeu) avisa('Não começou? Toque no player do Spotify ou pule a faixa.'); }, 6000);
+  const vigia = setTimeout(() => { if (som && !respondeu) avisa(X.naoComecou); }, 6000);
   if (ctl) { ctl.loadUri(uri); if (tocando) ctl.play(); return; }
   try {
     const A = await api();
@@ -125,9 +124,9 @@ async function carregarSom() {
         posSom = pos; if (!trocou) passou = pos; barra();
       });
     });
-  } catch (e) { clearTimeout(vigia); desligar(); avisa('O Spotify não respondeu. Seguimos sem som.'); }
+  } catch (e) { clearTimeout(vigia); desligar(); avisa(X.semSpotify); }
 }
-function ligar() { som = true; tocando = true; passou = 0; $('#som').hidden = false; pinta(); carregarSom(); avisa('Sem login no Spotify, toca uma prévia de 30 segundos.'); }
+function ligar() { som = true; tocando = true; passou = 0; $('#som').hidden = false; pinta(); carregarSom(); avisa(X.previa); }
 function desligar() { som = false; durSom = 0; $('#som').hidden = true; if (ctl) ctl.pause(); antes = performance.now(); pinta(); }
 const alternaSom = () => (som ? desligar() : ligar());
 
@@ -135,13 +134,13 @@ const alternaSom = () => (som ? desligar() : ligar());
 function agora(troca) {
   const t = cur();
   const prox = Array.from({ length: 5 }, (_, k) => T[fila[(qi + 1 + k) % fila.length]]);
-  folha(`<div class="agora"><div class="agora-in"><div class="topo-a"><img class="arte" src="${esc(t.b || capa(t))}" width="360" height="360" alt="Capa de ${esc(t.al || t.t)}"><div><h2>${esc(t.t)}</h2><p class="quem">${esc(t.a || '')}</p>${t.al ? `<p class="quem">${esc(t.al)}</p>` : ''}${t.lk ? '<p class="lk">Está nas minhas curtidas</p>' : ''}</div></div>
-<div class="pl-barra"><span id="agCur">0:00</span><input type="range" id="agSeek" min="0" max="1000" value="0" aria-label="Posição da faixa"><span id="agDur">0:00</span></div>
-<div class="pl-ctl"><button class="bt" data-pl="shuffle" aria-label="Aleatório">${ic('shuffle')}</button><button class="bt" data-pl="prev" aria-label="Anterior">${ic('prev')}</button><button class="bt toca" data-pl="toca">${ic('pause')}</button><button class="bt" data-pl="next" aria-label="Próxima">${ic('next')}</button><button class="bt" data-pl="repeat" aria-label="Repetir faixa">${ic('repeat')}</button></div>
-<div class="linha-ac"><button class="ir" data-pl="som"></button><a class="ir leve" href="${BASE}" target="_blank" rel="noopener">Abrir o Organizefy${ic('external')}</a><a class="ir leve" href="${spotify(t)}" target="_blank" rel="noopener">${ic('spotify')}Abrir no Spotify</a><button class="ir leve" data-pl="stories">${ic('share')}Card para stories</button><a class="ir leve" href="${artistaUrl(t)}" target="_blank" rel="noopener">Mais de ${esc(primeiro(t.a))}${ic('external')}</a></div>
-<dl class="fatos">${[['Lançamento', data(t.r)], ['Duração', mmss(t.d)], ['BPM', t.bpm ? Math.round(t.bpm) : ''], ['Gênero', t.g], ['Subgênero', t.s], ['Humor', t.h], ['Playlists', nf.format(t.pl.length)]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-${t.pl.length ? `<div><h3>Nas playlists</h3><div class="linha-ac" style="margin-top:12px">${t.pl.slice(0, 6).map((p) => `<a class="ir leve" href="${BASE}#/p/${esc(p.id)}" target="_blank" rel="noopener">${esc(p.n)}</a>`).join('')}</div></div>` : ''}
-<div><h3>A seguir</h3><ul class="fila" style="margin-top:8px">${prox.map((u) => `<li><button data-faixa="${u.id}"><img src="${esc(capa(u))}" width="44" height="44" alt="" loading="lazy"><span><b>${esc(u.t)}</b><small>${esc(u.a || '')}</small></span></button></li>`).join('')}</ul></div>
+  folha(`<div class="agora"><div class="agora-in"><div class="topo-a"><img class="arte" src="${esc(t.b || capa(t))}" width="360" height="360" alt="${X.capaDe} ${esc(t.al || t.t)}"><div><h2>${esc(t.t)}</h2><p class="quem">${esc(t.a || '')}</p>${t.al ? `<p class="quem">${esc(t.al)}</p>` : ''}${t.lk ? `<p class="lk">${X.curtida}</p>` : ''}</div></div>
+<div class="pl-barra"><span id="agCur">0:00</span><input type="range" id="agSeek" min="0" max="1000" value="0" aria-label="${X.posicao}"><span id="agDur">0:00</span></div>
+<div class="pl-ctl"><button class="bt" data-pl="shuffle" aria-label="${X.aleatorio}">${ic('shuffle')}</button><button class="bt" data-pl="prev" aria-label="${X.anterior}">${ic('prev')}</button><button class="bt toca" data-pl="toca">${ic('pause')}</button><button class="bt" data-pl="next" aria-label="${X.proxima}">${ic('next')}</button><button class="bt" data-pl="repeat" aria-label="${X.repetir}">${ic('repeat')}</button></div>
+<div class="linha-ac"><button class="ir" data-pl="som"></button><a class="ir leve" href="${BASE}" target="_blank" rel="noopener">${X.abrirOrg}${ic('external')}</a><a class="ir leve" href="${spotify(t)}" target="_blank" rel="noopener">${ic('spotify')}${X.abrirSpotify}</a><button class="ir leve" data-pl="stories">${ic('share')}${X.stories}</button><a class="ir leve" href="${artistaUrl(t)}" target="_blank" rel="noopener">${X.maisDe} ${esc(primeiro(t.a))}${ic('external')}</a></div>
+<dl class="fatos">${[[X.lancamento, data(t.r)], [X.duracao, mmss(t.d)], ['BPM', t.bpm ? Math.round(t.bpm) : ''], [X.genero, t.g], [X.subgenero, t.s], [X.humor, t.h], [X.playlists, t.pl.length]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+${t.pl.length ? `<div><h3>${X.nasPlaylists}</h3><div class="linha-ac" style="margin-top:12px">${t.pl.slice(0, 6).map((p) => `<a class="ir leve" href="${BASE}#/p/${esc(p.id)}" target="_blank" rel="noopener">${esc(p.n)}</a>`).join('')}</div></div>` : ''}
+<div><h3>${X.seguir}</h3><ul class="fila" style="margin-top:8px">${prox.map((u) => `<li><button data-faixa="${u.id}"><img src="${esc(capa(u))}" width="44" height="44" alt="" loading="lazy"><span><b>${esc(u.t)}</b><small>${esc(u.a || '')}</small></span></button></li>`).join('')}</ul></div>
 </div></div>`, { tipo: 'agora', troca });
   pinta();
 }
@@ -156,7 +155,7 @@ function quebra(c, texto, w, max) {
 }
 async function stories() {
   const t = cur();
-  folha('<div class="agora stories"><div class="agora-in"><h2>Desenhando o card</h2></div></div>', { tipo: 'stories', troca: $('#folha').open });
+  folha(`<div class="agora stories"><div class="agora-in"><h2>${X.desenhando}</h2></div></div>`, { tipo: 'stories', troca: $('#folha').open });
   await document.fonts.load('80px "Jersey 10"');
   const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   let im = null; for (const [s, k] of [[t.b, true], [capa(t), false]]) { if (!s) continue; try { im = await carregaImg(s, k); break; } catch (e) { /* tenta a próxima */ } }
@@ -173,8 +172,8 @@ async function stories() {
   const blob = await new Promise((r) => cv.toBlob(r, 'image/png')); const url = URL.createObjectURL(blob);
   const nome = `mreaggle-${(t.t || 'musica').normalize('NFKD').replace(/[^\w]+/g, '-').toLowerCase().slice(0, 40)}.png`;
   const arq = new File([blob], nome, { type: 'image/png' }); const da = navigator.canShare?.({ files: [arq] });
-  folha(`<div class="agora stories"><div class="agora-in"><img src="${url}" width="1080" height="1920" alt="Card de ${esc(t.t)}"><div class="linha-ac" style="justify-content:center">${da ? `<button class="ir" id="mandaCard">${ic('share')}Compartilhar</button>` : ''}<a class="ir${da ? ' leve' : ''}" href="${url}" download="${nome}">${ic('download')}Baixar imagem</a></div></div></div>`, { tipo: 'stories', troca: true });
-  $('#mandaCard')?.addEventListener('click', async () => { try { await navigator.share({ files: [arq], text: `${t.t}, ${t.a}. Achei em mreaggle.com` }); } catch (e) { if (e.name !== 'AbortError') avisa('Não deu para compartilhar. Baixe a imagem.'); } });
+  folha(`<div class="agora stories"><div class="agora-in"><img src="${url}" width="1080" height="1920" alt="${X.cardDe} ${esc(t.t)}"><div class="linha-ac" style="justify-content:center">${da ? `<button class="ir" id="mandaCard">${ic('share')}${X.compartilhar}</button>` : ''}<a class="ir${da ? ' leve' : ''}" href="${url}" download="${nome}">${ic('download')}${X.baixar}</a></div></div></div>`, { tipo: 'stories', troca: true });
+  $('#mandaCard')?.addEventListener('click', async () => { try { await navigator.share({ files: [arq], text: `${t.t}, ${t.a}. ${X.achei}` }); } catch (e) { if (e.name !== 'AbortError') avisa(X.semShare); } });
 }
 
 function ligarBotoes() {

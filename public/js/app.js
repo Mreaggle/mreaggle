@@ -1,12 +1,14 @@
 import { ic } from './icones.js';
 import { esc, paredes, links, filtrar } from './ficha.js';
-import { OBRAS, SALAS, SITUACOES, VIDEOS } from './dados.js';
+import { DADOS } from './dados.js';
+import { T, usar } from './textos.js';
 import * as player from './player.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const D = { SALAS, SITUACOES };
-const porId = Object.fromEntries(OBRAS.map((o) => [o.id, o]));
+let OBRAS, SALAS, SITUACOES, VIDEOS, D, porId, lista;
+function idioma(l) { usar(l); ({ OBRAS, SALAS, SITUACOES, VIDEOS } = DADOS[l]); D = { SALAS, SITUACOES }; porId = Object.fromEntries(OBRAS.map((o) => [o.id, o])); lista = OBRAS.slice(); }
+idioma(T.id);
 const guarda = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { /* modo privado */ } return null; };
 const calmo = matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -17,7 +19,7 @@ const dlg = $('#folha');
 function folha(html, { tipo = '', troca = false, url } = {}) {
   const caixa = $('#folhaIn'), aberta = dlg.open;
   caixa.dataset.tipo = tipo;
-  caixa.innerHTML = `<div class="fecha"><button data-fecha aria-label="Fechar">${ic('close')}</button></div>${html}`;
+  caixa.innerHTML = `<div class="fecha"><button data-fecha aria-label="${T.fechar}">${ic('close')}</button></div>${html}`;
   if (!aberta) { dlg.showModal(); history.pushState({ folha: tipo }, '', url || location.href); } else if (url) history.replaceState({ folha: tipo }, '', url);
   if (!troca) dlg.scrollTop = 0;
   // avisos precisam ficar dentro do diálogo para aparecer por cima dele
@@ -31,18 +33,17 @@ dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest(
 
 /* ---------- ficha da obra ---------- */
 const vistas = new Set(JSON.parse(guarda('vistas') || '[]'));
-let lista = OBRAS.slice();
-const quando = (s) => (s ? new Date(s).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
-const video = (id) => `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Vídeo do YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+const quando = (s) => (s ? new Date(s).toLocaleDateString(T.lang, { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+const video = (id) => `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${T.video}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
 
 function abreObra(id) {
   const o = porId[id]; if (!o) return;
   const i = lista.findIndex((x) => x.id === id), base = i < 0 ? OBRAS : lista, k = i < 0 ? OBRAS.indexOf(o) : i;
   const ant = base[(k - 1 + base.length) % base.length], prox = base[(k + 1) % base.length];
   const telas = [o.capa, ...(o.extras || [])];
-  const ficha = [['Ano', o.ano], ['Sala', SALAS.find((s) => s.id === o.sala).n], ['Técnica', o.tec.join(', ')], ['Situação', SITUACOES[o.sit]], ['Última mexida', o.secreto ? '' : quando(o.push)], ['Estrelas', !o.secreto && o.estrelas > 1 ? o.estrelas : '']].filter(([, v]) => v);
+  const ficha = [[T.ano, o.ano], [T.sala, SALAS.find((s) => s.id === o.sala).n], [T.tecnica, o.tec.join(', ')], [T.situacao, SITUACOES[o.sit]], [T.mexida, o.secreto ? '' : quando(o.push)], [T.estrelas, !o.secreto && o.estrelas > 1 ? o.estrelas : '']].filter(([, v]) => v);
   const u = new URL(location.href); u.searchParams.set('obra', id);
-  folha(`<article style="--cor:${o.cor}"><div class="f-capa"><img id="fImg" src="/obras/${o.capa}.webp" width="960" height="720" alt="${esc(o.t)}">${telas.length > 1 ? `<div class="f-tiras">${telas.map((t, n) => `<button data-tela="${t}" aria-pressed="${n === 0}" aria-label="Tela ${n + 1}"><img src="/obras/${t}-480.webp" width="92" height="69" alt=""></button>`).join('')}</div>` : ''}</div>
+  folha(`<article style="--cor:${o.cor}"><div class="f-capa"><img id="fImg" src="/obras/${o.capa}.webp" width="960" height="720" alt="${esc(o.t)}">${telas.length > 1 ? `<div class="f-tiras">${telas.map((t, n) => `<button data-tela="${t}" aria-pressed="${n === 0}" aria-label="${T.tela} ${n + 1}"><img src="/obras/${t}-480.webp" width="92" height="69" alt=""></button>`).join('')}</div>` : ''}</div>
 <div class="f-corpo"><h2>${esc(o.t)}</h2><dl class="f-ficha">${ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><p>${esc(o.txt)}</p>
 ${o.links.length ? `<div class="acoes">${links(o)}</div>` : ''}
 ${o.scratch ? `<div class="escolhe">${o.scratch.map(([n, t]) => `<button data-scratch="${n}">${esc(t)}</button>`).join('')}</div><div id="fPalco"></div>` : ''}
@@ -51,12 +52,12 @@ ${o.lista ? `<ul class="f-lista">${o.lista.map(([t, h, d]) => `<li><a href="${h}
 <div class="f-nav"><button data-abrir="${ant.id}">${ic('volta')}${esc(ant.t)}</button><button data-abrir="${prox.id}">${esc(prox.t)}</button></div></div></article>`, { tipo: 'obra', url: u });
   if (!vistas.has(id)) {
     vistas.add(id); guarda('vistas', JSON.stringify([...vistas])); marca();
-    if (vistas.size === OBRAS.length) setTimeout(() => { avisa(`Você viu as ${OBRAS.length} obras. A águia aprova.`); pulo(); }, 700);
+    if (vistas.size === OBRAS.length) setTimeout(() => { avisa(T.todasVistas(OBRAS.length)); pulo(); }, 700);
   }
 }
 function marca() {
   $$('[data-id]').forEach((e) => e.classList.toggle('vista', vistas.has(e.dataset.id)));
-  $$('[data-conta]').forEach((e) => { const s = OBRAS.filter((o) => o.sala === e.dataset.conta), v = s.filter((o) => vistas.has(o.id)).length; e.textContent = v ? `${v} de ${s.length} vistas` : `${s.length} obras`; });
+  $$('[data-conta]').forEach((e) => { const s = OBRAS.filter((o) => o.sala === e.dataset.conta), v = s.filter((o) => vistas.has(o.id)).length; e.textContent = v ? T.vistas(v, s.length) : T.obras(s.length); });
 }
 
 /* ---------- galeria ---------- */
@@ -72,7 +73,7 @@ function galeria() {
     poe(); lista = filtrar(OBRAS, F);
     alvo.innerHTML = paredes(OBRAS, F, D); marca();
     lista = $$('[data-id]', alvo).map((e) => porId[e.dataset.id]);
-    const n = lista.length; $('#quantas').textContent = n === OBRAS.length ? `${n} obras` : `${n} de ${OBRAS.length} obras`;
+    const n = lista.length; $('#quantas').textContent = n === OBRAS.length ? T.obras(n) : T.deObras(n, OBRAS.length);
     const mexeu = Object.keys(PADRAO).some((k) => k !== 'ver' && F[k] !== PADRAO[k]);
     $('#limpa').hidden = !mexeu; $('#abreAj').classList.toggle('ativo', mexeu);
     const u = new URL(location.href); for (const k in PADRAO) { if (F[k] === PADRAO[k]) u.searchParams.delete(k); else u.searchParams.set(k, F[k]); }
@@ -122,11 +123,11 @@ function sobre() {
 function canal() {
   if (!$('#tv')) return; const tudo = [...VIDEOS[2012].map((v) => [2012, ...v]), ...VIDEOS[2013].map((v) => [2013, ...v])];
   const cores = ['#0b3fae', '#b00d17', '#0a6b4b', '#6b1a34', '#7a4b00', '#3a1d7a']; let n = 0;
-  for (const f of ['2012', '2013']) $(`[data-fase="${f}"]`).innerHTML = tudo.map((v, i) => (v[0] === +f ? `<li><button data-ch="${i}">${esc(v[1])}<span>${esc(v[2])} views</span></button></li>` : '')).join('');
+  for (const f of ['2012', '2013']) $(`[data-fase="${f}"]`).innerHTML = tudo.map((v, i) => (v[0] === +f ? `<li><button data-ch="${i}">${esc(v[1])}<span>${esc(v[2])} ${T.views}</span></button></li>` : '')).join('');
   const liga = (i) => {
     n = (i + tudo.length) % tudo.length; const [ano, t, v, d] = tudo[n], tela = $('#tela');
     tela.style.setProperty('--fundo', cores[n % cores.length]);
-    tela.innerHTML = `<span class="ch">CH ${String(n + 1).padStart(2, '0')}</span><b>${esc(t)}</b><small>${esc(v)} visualizações até ${ano}</small>${d ? `<small>${esc(d)}</small>` : ''}`;
+    tela.innerHTML = `<span class="ch">CH ${String(n + 1).padStart(2, '0')}</span><b>${esc(t)}</b><small>${esc(T.ate(v, ano))}</small>${d ? `<small>${esc(d)}</small>` : ''}`;
     tela.classList.remove('chia'); void tela.offsetWidth; tela.classList.add('chia');
     $$('[data-ch]').forEach((b) => b.setAttribute('aria-current', +b.dataset.ch === n));
   };
@@ -139,6 +140,13 @@ function canal() {
 const monta = () => { document.body.classList.remove('aj-aberto'); galeria(); sobre(); canal(); olhos(); player.repinta(); const o = new URLSearchParams(location.search).get('obra'); if (o && porId[o] && !dlg.open) { history.replaceState(null, '', limpo()); abreObra(o); } };
 const limpo = () => { const u = new URL(location.href); u.searchParams.delete('obra'); return u; };
 let rota = location.pathname;
+const ROTAS = ['/', '/sobre/', '/canal/', '/en/', '/en/about/', '/en/channel/'];
+// Troca de idioma: atualiza o que fica fora do <main> sem parar a música.
+function veste(doc) {
+  raiz.lang = doc.documentElement.lang; idioma(raiz.lang === 'en' ? 'en' : 'pt');
+  for (const s of ['.pular', '.marca', '.topo nav', '.lateral', '.pe p', '#idioma']) $(s).replaceWith($(s, doc).cloneNode(true));
+  $$('body [id]', doc).forEach((n) => { const e = document.getElementById(n.id); if (!e || e.closest('main')) return; for (const a of ['aria-label', 'title']) if (n.hasAttribute(a)) e.setAttribute(a, n.getAttribute(a)); const x = $('.sr', e), y = $('.sr', n); if (x && y) x.textContent = y.textContent; });
+}
 async function vai(url, empurra = true) {
   const u = new URL(url, location.href);
   let doc;
@@ -146,6 +154,9 @@ async function vai(url, empurra = true) {
   fechaJa();
   if (empurra) history.pushState(null, '', u);
   rota = u.pathname;
+  if (doc.documentElement.lang !== raiz.lang) veste(doc);
+  for (const s of ['link[rel=canonical]', 'meta[name=description]']) $(s)?.replaceWith($(s, doc));
+  $('#idioma').href = $('#idioma', doc).getAttribute('href');
   const novo = $('#conteudo', doc); $('#conteudo').replaceWith(novo); document.title = doc.title;
   $$('.topo nav a').forEach((a) => (a.getAttribute('href') === rota ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (empurra) scrollTo({ top: 0, behavior: 'instant' });
@@ -158,8 +169,10 @@ document.addEventListener('click', (e) => {
   const sc = e.target.closest('[data-scratch]'); if (sc) { $$('[data-scratch]').forEach((b) => b.setAttribute('aria-pressed', b === sc)); const j = porId.scratch.scratch.find((x) => x[0] === +sc.dataset.scratch); $('#fPalco').innerHTML = `<p style="margin-bottom:10px">${esc(j[2])}</p><iframe class="video s" src="https://scratch.mit.edu/projects/${j[0]}/embed" title="${esc(j[1])}" allowfullscreen></iframe>`; return; }
   if (e.target.closest('[data-limpar]')) { galeria.limpa(); return; }
   const a = e.target.closest('a[href]');
-  if (!a || a.target || e.ctrlKey || e.metaKey || e.shiftKey || e.button || a.origin !== location.origin || !['/', '/sobre/', '/canal/'].includes(a.pathname) || a.hash) return;
-  e.preventDefault(); if (dlg.open) { fechaJa(); limpaUrl(); } vai(a.href);
+  if (!a || a.target || e.ctrlKey || e.metaKey || e.shiftKey || e.button || a.origin !== location.origin || !ROTAS.includes(a.pathname) || a.hash) return;
+  e.preventDefault(); if (dlg.open) { fechaJa(); limpaUrl(); }
+  const u = new URL(a.href); if (a.id === 'idioma' && $('#paredes')) { u.search = location.search; u.searchParams.delete('tec'); }
+  vai(u);
 });
 addEventListener('popstate', () => {
   if (location.pathname !== rota) { vai(location.href, false); return; }
@@ -171,8 +184,8 @@ addEventListener('popstate', () => {
 const raiz = document.documentElement, bLuz = $('#luz');
 function luz(apaga) { raiz.classList.toggle('apagada', apaga); bLuz.setAttribute('aria-pressed', apaga); guarda('luz', apaga ? '0' : '1'); }
 bLuz.setAttribute('aria-pressed', raiz.classList.contains('apagada'));
-bLuz.addEventListener('click', () => { const a = !raiz.classList.contains('apagada'); luz(a); avisa(a ? 'Luzes apagadas. Leve a lanterna.' : 'Luzes acesas'); });
-$('#abreRedes').addEventListener('click', () => folha(`<div class="f-corpo"><h2>Fora da galeria</h2>${$('.lateral').innerHTML}</div>`, { tipo: 'redes' }));
+bLuz.addEventListener('click', () => { const a = !raiz.classList.contains('apagada'); luz(a); avisa(a ? T.apagou : T.acendeu); });
+$('#abreRedes').addEventListener('click', () => folha(`<div class="f-corpo"><h2>${T.redes}</h2>${$('.lateral').innerHTML}</div>`, { tipo: 'redes' }));
 
 const fino = matchMedia('(pointer:fine)');
 let pupilas = [], quadro = 0, mx = 0, my = 0;

@@ -2,7 +2,7 @@
 
 # Oi, eu sou o Mreaggle
 
-Kauan Dias. Trabalho com segurança de aplicações, danço jumpstyle e guardo tudo o que já fiz na internet desde 2010. A coleção está em **[mreaggle.com](https://mreaggle.com)**.
+Kauan Dias. Trabalho com segurança de aplicações, danço jumpstyle e guardo tudo o que já fiz na internet desde 2010. A coleção está em **[mreaggle.com](https://mreaggle.com)**, também [em inglês](https://mreaggle.com/en/).
 
 **Para começar**
 
@@ -31,9 +31,10 @@ npx serve dist                   # abre no navegador
 | `src/obras.mjs` | As obras: ano, sala, técnica, situação, textos e links |
 | `src/sobre.html`, `src/canal.html` | As páginas Sobre e Canal |
 | `src/bancada.mjs` | As ferramentas da bancada |
+| `src/en/`, `public/js/textos.js` | A versão em inglês e os textos da interface nos dois idiomas |
 | `public/` | Estilo, scripts, fontes e imagens |
 
-Para pendurar uma obra nova, acrescente um item em `src/obras.mjs` e duas capas em `public/obras/` (`nome.webp`, 960 por 720, e `nome-480.webp`).
+Para pendurar uma obra nova, acrescente um item em `src/obras.mjs` e duas capas em `public/obras/` (`nome.webp`, 960 por 720, e `nome-480.webp`). A tradução vai em `src/en/obras.mjs`; sem ela o build para e diz o que falta.
 
 A publicação sai de [Mreaggle.github.io](https://github.com/Mreaggle/Mreaggle.github.io), que guarda o domínio. O player do rodapé lê as faixas de `/organizefy/`, então ele só toca no site publicado.
 

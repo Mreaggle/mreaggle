@@ -30,7 +30,7 @@ export const OBRAS = [
   },
   {
     id: 'stonefish', t: 'Stonefish', ano: 2026, sala: 'fliperama', sit: 'privado', peso: 96, repo: 'stonefish', secreto: true,
-    tec: ['C++', 'Python', 'Windows'], capa: 'stonefish', extras: ['stonefish-letal', 'stonefish-lab'], cor: '#1d3a2c',
+    tec: ['C++', 'Python', 'Windows'], capa: 'stonefish', extras: ['stonefish-overlay', 'stonefish-letal', 'stonefish-lab'], cor: '#1d3a2c',
     d: 'O Stockfish do Hearthstone: acha o letal, sugere a próxima jogada e acompanha seu deck.',
     txt: 'Assistente de estratégia para Hearthstone no Windows. Um overlay em tempo real mostra a próxima jogada em passos, calcula o letal, acompanha combos e probabilidades de compra e ajuda no mulligan. Depois da partida dá para rever cada decisão e comparar com a sugestão do motor. No laboratório você testa outra linha a partir da mesma mesa. O repositório é privado, então aqui ficam só a história e as telas.',
     links: [],
