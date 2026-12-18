@@ -72,6 +72,13 @@ export const OBRAS = [
     links: [['Ver o clipe', yt('AxL1BJcTx00')], ['Ouvir no Spotify', 'https://open.spotify.com/track/3S25Le5JUlceVQ1VcmvERC']],
   },
   {
+    id: 'soundcloud', t: 'Mreaggle no SoundCloud', ano: 2017, sala: 'pista', sit: 'ar', peso: 58,
+    tec: ['FL Studio', 'Hardstyle'], capa: 'soundcloud', cor: '#07420c',
+    d: 'Meus hardstyles, do “Rawzao” ao “Hardnejo D-Stroyer”, em 66 faixas.',
+    txt: 'Arquivo das músicas que produzo desde 2017, entre hardstyle, rawstyle e piada interna. Tem “Blogoslawieni Raw”, “Barulhinho Do Amor” e “Possibly The Best”.',
+    links: [['Ouvir', 'https://soundcloud.com/mreaggle']],
+  },
+  {
     id: 'religio-mundi', t: 'Religio Mundi', ano: 2026, sala: 'templo', sit: 'ar', peso: 95, repo: 'religiomundi',
     tec: ['TypeScript', 'React', 'D3.js', 'Python'], capa: 'religio', extras: ['religio-abertura'], cor: '#2b2410',
     d: 'Atlas de 482 tradições religiosas em linha do tempo, mapa, árvore e constelação.',
@@ -149,6 +156,14 @@ export const OBRAS = [
     txt: 'A segunda vida do apelido. “Eu, tu, nóis bodybuilder” passou de 630 mil visualizações e “Daft Funk” de 200 mil. Como avisa a descrição do canal, poop não é a mesma coisa que edição dorgas.',
     videos: [['QoH-nqzELNY', 'Eu, tu, nóis bodybuilder'], ['KFrcdBY0E0U', 'Trapézio Streisand'], ['I35aEVN0IVU', 'Cocô astronomia']],
     links: [['Ver o canal', 'https://www.youtube.com/@Mreaggle']],
+  },
+  {
+    id: 'alt', t: 'Mreaggle’s Alt', ano: 2015, sala: 'projecao', sit: 'ar', peso: 45,
+    tec: ['Vídeo', 'YTPBR'], capa: 'alt', cor: '#3a1d7a',
+    d: 'O canal B: vídeos menos elaborados, piadas internas e Hearthstone.',
+    txt: 'Para onde ia o que não cabia no canal de poops. “League of Favela” passou de 47 mil visualizações e “Bloody Stream” de 18 mil. As partidas de Hearthstone de 2016 estão lá, dez anos antes do Stonefish.',
+    links: [['Ver o canal', 'https://www.youtube.com/@MreagglesAlt']],
+    videos: [['do0rKLLcyl0', 'League of Favela'], ['2ah0K3qrzCs', 'Bloody Stream'], ['jFAbCp66QX4', 'We Are Number One em hardstyle']],
   },
   {
     id: 'frteam', t: 'Funk Remix Team', ano: 2016, sala: 'projecao', sit: 'ar', peso: 77,
