@@ -183,7 +183,7 @@ export const OBRAS = [
   },
   {
     id: 'multimidia', t: 'Mreaggle Multimídia', ano: 2010, criado: '2010-06-30', sala: 'projecao', sit: 'memoria', peso: 88,
-    tec: ['Vídeo', 'Arquivo'], capa: 'canal', cor: '#7a0d14',
+    tec: ['Vídeo', 'Arquivo'], capa: 'canal', cor: '#000000',
     d: 'Meu primeiro canal, removido do YouTube. Sobraram duas fotografias dele: 2012 e 2013.',
     txt: 'Tutoriais, animações no Pivot, gameplays em PC velho e mais de 1,3 milhão de visualizações. O canal caiu e os vídeos foram junto. Recuperei a página em dois momentos, um no Wayback Machine e outro num backup do meu HD, e montei uma sala só para isso.',
     links: [['Entrar na sala', '/canal/'], ['Wayback Machine', 'https://web.archive.org/web/20120821224806/http://www.youtube.com/user/mreaggle']],
