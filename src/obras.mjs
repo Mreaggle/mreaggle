@@ -6,7 +6,7 @@ export const SALAS = [
   { id: 'praca', n: 'Tribuna', d: 'Política, com fonte e sem cadastro.' },
   { id: 'templo', n: 'Templo', d: 'Religiões comparadas, e uma que mora no GitHub.' },
   { id: 'projecao', n: 'Cinema', d: 'Canais de vídeo. Um deles só existe em backup.' },
-  { id: 'deposito', n: 'Depósito', d: 'Blogs de 2010, trabalho de faculdade e experimentos.' },
+  { id: 'deposito', n: 'Depósito', d: 'Meu primeiro site, blogs de 2010, trabalho de faculdade e experimentos.' },
 ];
 
 export const SITUACOES = {
@@ -182,11 +182,18 @@ export const OBRAS = [
     links: [['Ver o canal', 'https://www.youtube.com/@MreaggleJumpstyle']],
   },
   {
-    id: 'multimidia', t: 'Mreaggle Multimídia', ano: 2010, sala: 'projecao', sit: 'memoria', peso: 88,
+    id: 'multimidia', t: 'Mreaggle Multimídia', ano: 2010, criado: '2010-06-30', sala: 'projecao', sit: 'memoria', peso: 88,
     tec: ['Vídeo', 'Arquivo'], capa: 'canal', cor: '#7a0d14',
     d: 'Meu primeiro canal, removido do YouTube. Sobraram duas fotografias dele: 2012 e 2013.',
     txt: 'Tutoriais, animações no Pivot, gameplays em PC velho e mais de 1,3 milhão de visualizações. O canal caiu e os vídeos foram junto. Recuperei a página em dois momentos, um no Wayback Machine e outro num backup do meu HD, e montei uma sala só para isso.',
     links: [['Entrar na sala', '/canal/'], ['Wayback Machine', 'https://web.archive.org/web/20120821224806/http://www.youtube.com/user/mreaggle']],
+  },
+  {
+    id: 'englishbeast', t: 'EnglishBeast', ano: 2010, criado: '2010-03-14', sala: 'deposito', sit: 'memoria', peso: 72,
+    tec: ['Own-Free-Website', 'Orkut'], capa: 'englishbeast', extras: ['englishbeast-cadastro'], foco: '30% 50%', cor: '#b85c00',
+    d: 'Curso de inglês grátis que montei aos 10 anos. É a obra mais antiga da galeria.',
+    txt: 'Feras do Inglês, com lições no Orkut e dicas do Teacher Kauan. A comunidade abriu em março de 2010, quando o professor tinha 10 anos. O site dizia ser uma escola do Harlem com mais de 500 mil alunos; a comunidade tinha dois membros. Para se cadastrar era preciso jurar ter pelo menos 10 anos. Eu passava raspando.',
+    links: [['Visitar', 'https://englishbeast.page.tl/']],
   },
   {
     id: 'trollaffs', t: 'Trollaffs', ano: 2011, sala: 'deposito', sit: 'memoria', peso: 68,
@@ -196,7 +203,7 @@ export const OBRAS = [
     links: [['Visitar', 'https://trollaffs.blogspot.com/']],
   },
   {
-    id: 'blogs', t: 'Os outros blogs', ano: 2010, sala: 'deposito', sit: 'memoria', peso: 50,
+    id: 'blogs', t: 'Os outros blogs', ano: 2010, criado: '2010-07-13', sala: 'deposito', sit: 'memoria', peso: 50,
     tec: ['Blogger'], capa: 'blogs', cor: '#1b50b0',
     d: 'Futebol de anime, dicas de Transformice, frases geniais. Cada assunto ganhava um endereço.',
     txt: 'Entre 2010 e 2013 eu abria um blog para cada ideia. Estes ainda abrem:',

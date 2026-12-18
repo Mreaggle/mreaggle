@@ -5,7 +5,7 @@ export const SALAS = {
   praca: ['Tribune', 'Politics, with sources and no sign-up.'],
   templo: ['Temple', 'Religions compared, and one that lives on GitHub.'],
   projecao: ['Cinema', 'Video channels. One of them survives only as a backup.'],
-  deposito: ['Storage', 'Blogs from 2010, college work and experiments.'],
+  deposito: ['Storage', 'My first website, blogs from 2010, college work and experiments.'],
 };
 export const SITUACOES = { ar: 'Live', codigo: 'Code only', privado: 'Private repository', memoria: 'Memory' };
 export const TECNICAS = { Música: 'Music', Videoclipe: 'Music video', Vídeo: 'Video', Arquivo: 'Archive', Tirinhas: 'Rage comics' };
@@ -115,6 +115,10 @@ export const OBRAS = {
   multimidia: {
     d: 'My first channel, removed from YouTube. Two snapshots are left: 2012 and 2013.',
     txt: 'Tutorials, Pivot animations, gameplay on an old PC and more than 1.3 million views. The channel went down and took the videos with it. I recovered the page at two moments, one from the Wayback Machine and another from a backup on my hard drive, and built a room just for it.',
+  },
+  englishbeast: {
+    d: 'A free English course I put together at the age of 10. The oldest work in the gallery.',
+    txt: 'It had lessons on Orkut, the social network Brazil lived on back then, and tips from Teacher Kauan. The community opened in March 2010, when the teacher was 10 years old. The site claimed to be a school in Harlem with more than 500,000 students; the community had two members. To sign up you had to swear you were at least 10. I barely made it.',
   },
   trollaffs: {
     d: '“The troll is after you!!!” A rage comics blog with 132 posts and the smell of 2011.',
