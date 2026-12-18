@@ -104,12 +104,7 @@ function pulo() { const a = $('#aguiaCaixa'); if (!a) return; a.classList.add('p
 
 /* ---------- sobre ---------- */
 function sobre() {
-  const s = $('.sobre'); if (!s) return;
-  $('.vozes').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-voz]'); if (!b) return; const v = b.dataset.voz;
-    $$('[data-voz]').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    if (v === 'todas') delete s.dataset.so; else { s.dataset.so = v; $(`[data-v="${v}"]`)?.scrollIntoView({ block: 'center', behavior: calmo.matches ? 'auto' : 'smooth' }); }
-  });
+  if (!$('.sobre')) return;
   const peca = $('#peca');
   $('.painel').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
